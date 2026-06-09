@@ -12,6 +12,7 @@
           'is-other-month': !cell.currentMonth,
           'is-today': cell.isToday,
           'is-selected': cell.dateStr === store.state.selectedDate,
+          'has-events': cell.events.length > 0,
         }"
         @click="cell.currentMonth && selectDate(cell.dateStr)"
       >
@@ -25,7 +26,8 @@
             class="event-chip"
             :style="{ backgroundColor: event.color + '22', color: event.color, borderColor: event.color + '44' }"
           >
-            {{ event.title }}
+            <EventTypeIcon :type="event.type" :size="10" style="flex-shrink:0" />
+            <span>{{ event.title }}</span>
           </div>
           <div v-if="cell.events.length > 2" class="event-more">+{{ cell.events.length - 2 }}</div>
         </div>
@@ -38,6 +40,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useCalendarStore } from '../../stores/calendarStore'
+import EventTypeIcon from '../icons/EventTypeIcon.vue'
 
 const { tm } = useI18n()
 const store = useCalendarStore()
@@ -45,6 +48,7 @@ const weekdays = computed(() => tm('calendar.weekdays'))
 
 const calendarCells = computed(() => {
   const { currentYear, currentMonth } = store.state
+  const allEvents = store.filteredEvents.value  // explicit reactive dependency
   const firstDay = new Date(currentYear, currentMonth, 1)
   const lastDay = new Date(currentYear, currentMonth + 1, 0)
   const today = new Date().toISOString().slice(0, 10)
@@ -63,7 +67,7 @@ const calendarCells = computed(() => {
     cells.push({
       key: dateStr, day: d, dateStr, currentMonth: true,
       isToday: dateStr === today, dayOfWeek: date.getDay(),
-      events: store.eventsForDate(dateStr),
+      events: allEvents.filter(e => e.date === dateStr),
     })
   }
 
@@ -147,7 +151,48 @@ function selectDate(dateStr) {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.event-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .event-more { font-size: 11px; color: #888; padding-left: 4px; }
+
+@media (max-width: 768px) {
+  .day-cell {
+    min-height: 56px;
+    padding: 4px;
+  }
+
+  .day-number {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+
+  .event-chip {
+    font-size: 10px;
+    padding: 1px 3px;
+    gap: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .events-preview { display: none; }
+
+  .day-cell.has-events::after {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #1a5c3a;
+    margin: 2px auto 0;
+  }
+}
 </style>

@@ -7,7 +7,7 @@
     <div class="events-list">
       <div v-if="events.length === 0" class="empty">{{ t('dayDetail.noEvents') }}</div>
       <div v-for="event in events" :key="event.id" class="event-item">
-        <span class="event-dot" :style="{ backgroundColor: event.color }"></span>
+        <EventTypeIcon :type="event.type" :size="16" :style="{ color: event.color, flexShrink: 0 }" />
         <span class="event-title">{{ event.title }}</span>
         <button class="remove-btn" @click="store.removeEvent(event.id)">×</button>
       </div>
@@ -22,7 +22,7 @@
         </select>
         <select v-model="form.stockCode">
           <option value="">—</option>
-          <option v-for="s in store.STOCKS" :key="s.code" :value="s.code">{{ s.code }} {{ s.name }}</option>
+          <option v-for="s in store.state.watchlist" :key="s.code" :value="s.code">{{ s.code }} {{ s.name }}</option>
         </select>
         <div class="modal-actions">
           <button @click="showModal = false">{{ t('common.cancel') }}</button>
@@ -37,6 +37,7 @@
 import { computed, ref, reactive } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useCalendarStore } from '../../stores/calendarStore'
+import EventTypeIcon from '../icons/EventTypeIcon.vue'
 
 const { t } = useI18n()
 const store = useCalendarStore()
@@ -52,15 +53,15 @@ const formattedDate = computed(() => {
 
 function submitEvent() {
   if (!form.title.trim()) return
-  const stock = store.STOCKS.find(s => s.code === form.stockCode)
-  const type = store.EVENT_TYPES[form.type]
+  const stock = store.state.watchlist.find(s => s.code === form.stockCode)
+  const eventColor = stock?.color ?? store.EVENT_TYPES[form.type].color
   store.addEvent({
     date: store.state.selectedDate,
     stockCode: form.stockCode,
     stockName: stock?.name || '',
     type: form.type,
     title: form.title,
-    color: type.color,
+    color: eventColor,
   })
   form.title = ''
   form.type = 'custom'
@@ -109,12 +110,6 @@ function submitEvent() {
   border-bottom: 1px solid #f0f0f0;
 }
 
-.event-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
 
 .event-title { flex: 1; font-size: 14px; }
 
@@ -171,4 +166,18 @@ function submitEvent() {
 }
 
 .confirm-btn { background: #1a5c3a !important; color: white; border-color: #1a5c3a !important; }
+
+@media (max-width: 768px) {
+  .day-detail {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    margin: 0;
+  }
+
+  .modal {
+    width: calc(100vw - 32px);
+    max-width: 400px;
+  }
+}
 </style>

@@ -7,6 +7,15 @@ export default {
   sidebar: {
     watchlistTitle: '自選標的',
     eventTypesTitle: '事件類型',
+    searchPlaceholder: '輸入代號或名稱',
+    searching: '搜尋中...',
+    noResults: '找不到結果',
+    alreadyAdded: '已在清單中',
+    upcomingTitle: '即將到來',
+    today: '今天',
+    tomorrow: '明天',
+    daysLater: '{n} 天後',
+    noUpcoming: '近 7 天無事件',
   },
   calendar: {
     yearMonth: '{year} 年 {month} 月',

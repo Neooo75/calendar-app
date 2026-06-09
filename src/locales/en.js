@@ -7,6 +7,15 @@ export default {
   sidebar: {
     watchlistTitle: 'Watchlist',
     eventTypesTitle: 'Event Types',
+    searchPlaceholder: 'Enter code or name',
+    searching: 'Searching...',
+    noResults: 'No results',
+    alreadyAdded: 'Already added',
+    upcomingTitle: 'Upcoming',
+    today: 'Today',
+    tomorrow: 'Tomorrow',
+    daysLater: 'In {n} days',
+    noUpcoming: 'No events in 7 days',
   },
   calendar: {
     yearMonth: '{month} {year}',
