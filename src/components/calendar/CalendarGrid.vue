@@ -92,10 +92,13 @@ function selectDate(dateStr) {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   text-align: center;
-  font-size: 13px;
-  color: #888;
-  padding: 8px 0;
-  border-bottom: 1px solid #eee;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #aaa;
+  padding: 10px 0;
+  background: #fafaf8;
+  border-bottom: 1px solid #f0ede6;
 }
 
 .weekdays .is-sunday { color: #ef4444; }
@@ -109,24 +112,24 @@ function selectDate(dateStr) {
 .day-cell {
   min-height: 90px;
   padding: 6px;
-  border-right: 1px solid #f0f0f0;
-  border-bottom: 1px solid #f0f0f0;
+  border-right: 1px solid #f5f3ef;
+  border-bottom: 1px solid #f5f3ef;
   cursor: pointer;
-  transition: background 0.15s;
+  transition: background 0.12s;
 }
 
-.day-cell:hover { background: #f8f8f6; }
+.day-cell:hover { background: #f8f7f4; }
 .day-cell.is-selected { background: #f0ede6; }
 .day-cell.is-other-month { cursor: default; }
-.day-cell.is-other-month .day-number { color: #ccc; }
+.day-cell.is-other-month .day-number { color: #ddd; }
 
 .day-number {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  font-size: 14px;
+  width: 26px;
+  height: 26px;
+  font-size: 13px;
   border-radius: 50%;
   font-weight: 500;
 }
@@ -134,6 +137,8 @@ function selectDate(dateStr) {
 .day-cell.is-today .day-number {
   background: #1a5c3a;
   color: white;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(26, 92, 58, 0.35);
 }
 
 .day-number.is-sunday { color: #ef4444; }
@@ -141,13 +146,14 @@ function selectDate(dateStr) {
 .day-cell.is-today .day-number.is-sunday,
 .day-cell.is-today .day-number.is-saturday { color: white; }
 
-.events-preview { margin-top: 2px; display: flex; flex-direction: column; gap: 2px; }
+.events-preview { margin-top: 3px; display: flex; flex-direction: column; gap: 2px; }
 
 .event-chip {
   font-size: 11px;
-  padding: 2px 5px;
-  border-radius: 4px;
-  border: 1px solid;
+  font-weight: 500;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: none;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
