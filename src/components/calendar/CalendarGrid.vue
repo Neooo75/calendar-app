@@ -86,7 +86,7 @@ function selectDate(dateStr) {
 </script>
 
 <style scoped>
-.calendar-grid { flex: 1; }
+.calendar-grid { flex: 1; overflow: hidden; width: 100%; }
 
 .weekdays {
   display: grid;
@@ -94,11 +94,12 @@ function selectDate(dateStr) {
   text-align: center;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.5px;
+  letter-spacing: 0;
   color: #aaa;
   padding: 10px 0;
   background: #fafaf8;
   border-bottom: 1px solid #f0ede6;
+  overflow: hidden;
 }
 
 .weekdays .is-sunday { color: #ef4444; }
@@ -111,10 +112,12 @@ function selectDate(dateStr) {
 
 .day-cell {
   min-height: 90px;
+  min-width: 0;
   padding: 6px;
   border-right: 1px solid #f5f3ef;
   border-bottom: 1px solid #f5f3ef;
   cursor: pointer;
+  overflow: hidden;
   transition: background 0.12s;
 }
 
