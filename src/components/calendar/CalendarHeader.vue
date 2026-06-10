@@ -20,38 +20,48 @@ const store = useCalendarStore()
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 16px;
-  border-bottom: 1px solid #eee;
+  padding: 14px 18px;
+  border-bottom: 1px solid #f0ede6;
 }
 
-h2 { font-size: 20px; font-weight: 600; color: #1a1a1a; margin: 0; }
+h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a1a;
+  letter-spacing: -0.3px;
+  margin: 0;
+  min-width: 120px;
+}
 
 .nav-btn {
-  background: #f0ede6;
+  background: #f5f2ed;
   border: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  font-size: 18px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  font-size: 17px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #555;
+  color: #666;
+  transition: background 0.15s, color 0.15s;
 }
 
-.nav-btn:hover { background: #e5e1d8; }
+.nav-btn:hover { background: #1a5c3a; color: white; }
 
 .today-btn {
-  margin-left: 8px;
-  background: #f0ede6;
-  border: none;
-  padding: 6px 14px;
-  border-radius: 6px;
-  font-size: 13px;
+  margin-left: 6px;
+  background: transparent;
+  border: 1px solid #d0ccc4;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
   cursor: pointer;
-  color: #333;
+  color: #555;
+  transition: all 0.15s;
 }
 
-.today-btn:hover { background: #e5e1d8; }
+.today-btn:hover { border-color: #1a5c3a; color: #1a5c3a; background: #f0f9f4; }
 </style>
