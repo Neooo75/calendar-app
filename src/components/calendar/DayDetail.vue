@@ -72,100 +72,120 @@ function submitEvent() {
 
 <style scoped>
 .day-detail {
-  border: 1px solid #e8e4da;
-  border-radius: 12px;
+  border: 1px solid #ece9e2;
+  border-radius: 16px;
   margin: 12px;
   background: white;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
 }
 
 .detail-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 20px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #f5f3ef;
 }
 
-.detail-date { font-size: 16px; font-weight: 600; }
+.detail-date { font-size: 15px; font-weight: 700; letter-spacing: -0.2px; color: #1a1a1a; }
 
 .add-btn {
-  background: white;
-  border: 1px solid #ddd;
-  padding: 8px 16px;
+  background: #1a5c3a;
+  border: none;
+  padding: 6px 14px;
   border-radius: 8px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  transition: background 0.15s;
 }
 
-.add-btn:hover { background: #f5f5f5; }
+.add-btn:hover { background: #154d30; }
 
-.events-list { padding: 0 20px 20px; min-height: 60px; }
+.events-list { padding: 0 18px 16px; min-height: 60px; }
 
-.empty { color: #aaa; text-align: center; padding: 20px 0; font-size: 14px; }
+.empty { color: #ccc; text-align: center; padding: 24px 0; font-size: 13px; }
 
 .event-item {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 0;
-  border-bottom: 1px solid #f0f0f0;
+  padding: 9px 0;
+  border-bottom: 1px solid #f5f3ef;
 }
 
+.event-item:last-child { border-bottom: none; }
 
-.event-title { flex: 1; font-size: 14px; }
+.event-title { flex: 1; font-size: 13px; color: #2a2a2a; }
 
 .remove-btn {
   background: none;
   border: none;
-  color: #ccc;
+  color: #ddd;
   cursor: pointer;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: color 0.15s, background 0.15s;
 }
 
-.remove-btn:hover { color: #ef4444; }
+.remove-btn:hover { color: #ef4444; background: #fff0f0; }
 
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.3);
+  background: rgba(0,0,0,0.25);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 100;
+  backdrop-filter: blur(2px);
 }
 
 .modal {
   background: white;
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 24px;
   width: 320px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
 }
 
-.modal h3 { margin: 0; font-size: 16px; }
+.modal h3 { margin: 0; font-size: 16px; font-weight: 700; }
 
 .modal input, .modal select {
-  border: 1px solid #ddd;
+  border: 1px solid #ece9e2;
   border-radius: 8px;
   padding: 8px 12px;
-  font-size: 14px;
+  font-size: 13px;
   outline: none;
+  background: #fafaf8;
+  transition: border-color 0.15s, background 0.15s;
 }
+
+.modal input:focus, .modal select:focus { border-color: #1a5c3a; background: white; }
 
 .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
 
 .modal-actions button {
   padding: 8px 16px;
   border-radius: 8px;
-  border: 1px solid #ddd;
+  border: 1px solid #ece9e2;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 500;
   background: white;
+  transition: background 0.15s;
 }
 
+.modal-actions button:hover { background: #f5f3ef; }
+
 .confirm-btn { background: #1a5c3a !important; color: white; border-color: #1a5c3a !important; }
+.confirm-btn:hover { background: #154d30 !important; }
 
 @media (max-width: 768px) {
   .day-detail {
