@@ -55,6 +55,7 @@ function toggleLocale() {
 
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: hidden; }
 body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f0ede6; }
 
 .app { min-height: 100vh; display: flex; flex-direction: column; }
@@ -175,6 +176,7 @@ h1 {
 
   .main-layout {
     margin: 0;
+    width: 100%;
     border-radius: 0;
     box-shadow: none;
     padding-bottom: 58px;
@@ -183,17 +185,27 @@ h1 {
 
   .mobile-hidden { display: none !important; }
 
+  .content { width: 100%; }
+
   .calendar-card {
     border-radius: 0;
-    border-left: none;
-    border-right: none;
+    border: none;
     margin: 0;
+    box-shadow: none;
   }
 
   .app-header {
-    padding: 12px 16px;
+    padding: 0 14px;
+    height: 50px;
+    gap: 10px;
   }
 
-  h1 { font-size: 17px; }
+  h1 { font-size: 16px; flex-shrink: 0; }
+
+  .lang-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
 }
 </style>
