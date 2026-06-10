@@ -11,6 +11,8 @@ export default {
     searching: 'Searching...',
     noResults: 'No results',
     alreadyAdded: 'Already added',
+    eventSearchPlaceholder: 'Search events...',
+    noSearchResults: 'No matching events',
     upcomingTitle: 'Upcoming',
     today: 'Today',
     tomorrow: 'Tomorrow',

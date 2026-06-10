@@ -11,6 +11,8 @@ export default {
     searching: '搜尋中...',
     noResults: '找不到結果',
     alreadyAdded: '已在清單中',
+    eventSearchPlaceholder: '搜尋事件...',
+    noSearchResults: '無符合事件',
     upcomingTitle: '即將到來',
     today: '今天',
     tomorrow: '明天',
