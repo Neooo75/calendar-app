@@ -55,76 +55,87 @@ function toggleLocale() {
 
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f2eb; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f0ede6; }
 
 .app { min-height: 100vh; display: flex; flex-direction: column; }
 
 .app-header {
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding: 16px 24px;
+  gap: 16px;
+  padding: 0 24px;
+  height: 58px;
   background: white;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid #e8e4da;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
   position: sticky;
   top: 0;
   z-index: 50;
 }
 
-h1 { font-size: 20px; font-weight: 700; color: #1a1a1a; }
+h1 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #1a5c3a;
+  letter-spacing: -0.5px;
+}
 
-.tabs { display: flex; gap: 4px; }
+.tabs { display: flex; gap: 4px; background: #f0ede6; padding: 4px; border-radius: 12px; }
 
 .tabs button {
-  padding: 8px 20px;
-  border: 1px solid #ddd;
+  padding: 6px 18px;
+  border: none;
   border-radius: 8px;
-  background: white;
+  background: transparent;
   cursor: pointer;
-  font-size: 14px;
-  color: #555;
+  font-size: 13px;
+  font-weight: 500;
+  color: #888;
+  transition: background 0.15s, color 0.15s;
 }
 
 .tabs button.active {
-  background: #1a5c3a;
-  color: white;
-  border-color: #1a5c3a;
+  background: white;
+  color: #1a1a1a;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 }
 
 .lang-btn {
   margin-left: auto;
-  padding: 6px 14px;
-  border: 1px solid #ddd;
+  padding: 5px 12px;
+  border: 1px solid #e0dbd2;
   border-radius: 8px;
   background: white;
   cursor: pointer;
-  font-size: 13px;
-  color: #555;
+  font-size: 12px;
+  color: #666;
+  transition: background 0.15s;
 }
 
-.lang-btn:hover { background: #f5f5f5; }
+.lang-btn:hover { background: #f8f6f2; }
 
 .main-layout {
   display: flex;
   flex: 1;
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 20px auto;
-  width: 100%;
+  width: calc(100% - 40px);
   background: white;
-  border-radius: 16px;
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
 }
 
-.content { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.content { flex: 1; display: flex; flex-direction: column; min-width: 0; background: #fafaf8; }
 
 .calendar-card {
   flex: 1;
   border: 1px solid #e8e4da;
-  border-radius: 12px;
+  border-radius: 16px;
   margin: 12px;
   overflow: hidden;
   background: white;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
 }
 
 /* Bottom nav — mobile only */
